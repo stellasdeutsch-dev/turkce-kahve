@@ -332,6 +332,84 @@ p{margin:0 0 14px}
 .foot a{border-bottom:1px solid var(--line);transition:color .2s}
 .foot a:hover{color:var(--red)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- visual layer ---- */
+.red-p::before,.yel-p::before,.night-p::before,.red-p::after,.yel-p::after,.night-p::after{content:"";position:absolute;left:0;right:0;height:17px;background-repeat:repeat-x;background-size:90px 17px;z-index:3;pointer-events:none}
+.red-p::before,.yel-p::before,.night-p::before{top:-16px}
+.red-p::after,.yel-p::after,.night-p::after{bottom:-16px;transform:scaleY(-1)}
+.red-p::before,.red-p::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='17' viewBox='0 0 90 17'%3E%3Cpath d='M0 17V8l7-5 8 6 9-7 9 6 8-4 9 6 8-7 9 5 8-6 8 5 7-2v12z' fill='%23E0501C'/%3E%3C/svg%3E")}
+.yel-p::before,.yel-p::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='17' viewBox='0 0 90 17'%3E%3Cpath d='M0 17V8l7-5 8 6 9-7 9 6 8-4 9 6 8-7 9 5 8-6 8 5 7-2v12z' fill='%23FFD36E'/%3E%3C/svg%3E")}
+.night-p::before,.night-p::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='17' viewBox='0 0 90 17'%3E%3Cpath d='M0 17V8l7-5 8 6 9-7 9 6 8-4 9 6 8-7 9 5 8-6 8 5 7-2v12z' fill='%231F2535'/%3E%3C/svg%3E")}
+.steam{position:absolute;left:47%;top:-7%;width:36%;z-index:2;overflow:visible;pointer-events:none}
+.steam path{fill:none;stroke:#C2AC94;stroke-width:5;stroke-linecap:round;opacity:0;stroke-dasharray:70 220;animation:steam 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%{stroke-dashoffset:70;opacity:0;transform:translateY(12px)}35%{opacity:.9}100%{stroke-dashoffset:-150;opacity:0;transform:translateY(-16px)}}
+.mq-wrap{overflow:clip;padding:26px 0;position:relative;z-index:4;margin:-26px 0}
+.mq{background:var(--ink);color:var(--yel);transform:rotate(-2deg);width:106%;margin-left:-3%;padding:12px 0}
+.mq.alt{background:var(--yel);color:var(--red);transform:rotate(1.6deg)}
+.mq-track{display:flex;align-items:center;gap:26px;width:max-content;white-space:nowrap;font-family:'Amatic SC';font-weight:700;font-size:40px;line-height:1;-webkit-text-stroke:.02em currentColor;padding-left:26px}
+.mq-track img{height:44px;width:auto}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:22px 0 4px}
+.bub{max-width:86%;padding:12px 16px;border-radius:22px;font-weight:600;font-size:18px;line-height:1.3;background:var(--cream);color:var(--ink);display:flex;align-items:center;gap:12px;transition:transform .2s}
+.bub:hover{transform:scale(1.02)}
+.bub.l{align-self:flex-start;border-bottom-left-radius:6px}
+.bub.r{align-self:flex-end;background:var(--yel);border-bottom-right-radius:6px;flex-direction:row-reverse;text-align:right}
+.bub .who{font-size:12px;font-weight:600;color:var(--ink2);display:block}
+.bub .av{width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;flex:none}
+.bub .av .ic{width:20px;height:20px}
+.rain{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin-top:34px}
+.rain svg{width:170px;overflow:hidden}
+.rain .cnt{font-family:'Amatic SC';font-weight:700;font-size:58px;color:var(--yel);line-height:1;-webkit-text-stroke:.02em currentColor;text-align:center;min-width:200px}
+.rain .cnt small{display:block;font:500 15px Inter;color:var(--cream);-webkit-text-stroke:0;margin-top:4px}
+.flip .ill{position:absolute;right:16px;top:14px;width:64px;height:64px}
+.flip .ill svg{width:100%;height:100%}
+.menu{background:var(--night);color:var(--cream);border-radius:var(--r);padding:26px 20px;position:relative;overflow:hidden}
+.menu .brush{font-size:60px;color:var(--yel);text-align:center;margin-bottom:6px}
+.menu .sub{text-align:center;font-size:14px;color:rgba(251,240,219,.7);margin-bottom:12px}
+.mi{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;padding:12px 10px;border:0;border-top:1px dashed rgba(251,240,219,.25);background:none;color:inherit;text-align:left;border-radius:14px;transition:background .2s}
+.mi:hover{background:rgba(255,211,110,.14)}
+.mi .nm{font-weight:700;font-size:19px;display:block}
+.mi .nm .a{color:#FF8A5C}
+.mi .ru{font-size:14px;color:rgba(251,240,219,.75)}
+.mi>.ic{color:var(--yel)}
+@media(min-width:760px){.menu-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+.guest{display:grid;gap:16px}
+@media(min-width:900px){.guest{grid-template-columns:1.3fr 1fr;align-items:start}}
+.photo{border-radius:var(--r);overflow:hidden;background:var(--paper);transition:transform .25s}
+.photo:hover{transform:translateY(-4px)}
+.photo img{width:100%;height:auto}
+.photo p{padding:14px 18px 18px;margin:0;font-size:15px}
+.anat{display:grid;gap:10px;align-items:center}
+@media(min-width:900px){.anat{grid-template-columns:1.2fr 1fr}}
+.anat svg{width:100%;max-width:520px;margin:0 auto;overflow:visible}
+.anat text{font:700 20px Inter;fill:var(--ink)}
+.anat .ln{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:5 5}
+.anat [data-say]{cursor:pointer}
+.anat [data-say]:hover text{fill:var(--red)}
+.anat .lab-b{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.sico{width:58px;height:58px;border-radius:18px;background:var(--yel);display:grid;place-items:center;margin:0 0 12px}
+.sico svg{width:38px;height:38px}
+.eico{width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;margin-bottom:14px}
+.eico .ic{width:26px;height:26px}
+.cr .k{display:flex;align-items:center;gap:12px}
+.cr .k .ki{width:42px;height:42px;border-radius:50%;background:var(--yel);display:grid;place-items:center;flex:none}
+.cr .k .ki .ic{width:22px;height:22px}
+.stat .sic{width:58px;height:58px;border-radius:50%;background:var(--yel);display:grid;place-items:center;margin:0 auto 12px;color:var(--ink)}
+.stat .sic .ic{width:28px;height:28px}
+.ad-head{display:grid;gap:10px;align-items:end}
+.ad-head img{width:170px;margin:0 auto}
+@media(min-width:860px){.ad-head{grid-template-columns:1fr 250px}.ad-head img{width:250px}}
+.ring-img{background:var(--paper);border-radius:24px;padding:8px;margin-bottom:16px}
+.ring-img img{width:100%;max-height:200px;object-fit:contain}
+.sym{width:92px;height:92px;margin:0 auto 6px}
+.sym path{stroke:var(--yel);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cupsteam path{fill:none;stroke:#C2AC94;stroke-width:4;stroke-linecap:round;stroke-dasharray:40 120;animation:steam 3s ease-in-out infinite}
+.cupsteam path:nth-child(2){animation-delay:1.4s}
+.qdots{display:flex;gap:4px}
+.qdots i{width:9px;height:9px;border-radius:50%;background:rgba(251,240,219,.3);transition:background .3s}
+.qdots i.ok{background:#8BC34A}.qdots i.no{background:var(--red)}
+.party{position:fixed;bottom:-140px;z-index:70;pointer-events:none;width:80px;height:auto}
+.why-c .ico{transition:transform .3s}.why-c:hover .ico{transform:rotate(-12deg) scale(1.08)}
 @media(min-width:900px){.sec{padding:110px 0}.hero{padding:60px 0 90px}.board{padding:40px;min-height:430px}.frame{inset:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -363,6 +441,19 @@ p{margin:0 0 14px}
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
 <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17h.01"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="i-one" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9.5l2.5-2v9"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><circle cx="13" cy="12" r="6.5"/><circle cx="13" cy="12" r="3"/><path d="M4 4v6M2.5 4v3.5a1.5 1.5 0 0 0 3 0V4M4 10v10"/></symbol>
+<symbol id="i-nosugar" viewBox="0 0 24 24"><path d="M5 9l7-3.5L19 9l-7 3.5z"/><path d="M5 9v6l7 3.5 7-3.5V9"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l-1 4a2.5 2.5 0 0 1-4.3 1L14 15h-4l-1.7 2A2.5 2.5 0 0 1 4 16l-1-4a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
+<symbol id="i-cert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><circle cx="12" cy="17" r="3"/><path d="M10.5 19.5L10 22l2-1 2 1-.5-2.5M7 8h10M7 11h6"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
+<symbol id="i-waiter" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/><path d="M10 14l2 2 2-2"/></symbol>
+<symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M15.5 4.5l2-2"/></symbol>
+
 </svg>
 
 <div class="prog" id="prog"></div>
@@ -404,22 +495,30 @@ p{margin:0 0 14px}
   <h1 id="h1">Турецкий кофе по-турецки</h1>
   <p class="lead">Как заказать, сварить и не получить сироп вместо кофе. Пять кусочков грамматики в одной маленькой чашке.</p>
   <div class="btns" style="justify-content:center"><a class="btn" href="#story">Начать<svg class="ic"><use href="#i-down"/></svg></a><a class="btn ghost" href="#practice">Сразу к упражнениям</a></div>
-  <div class="hero-img"><img class="cof" src="../media/coffee.webp" width="820" height="533" alt="Медная джезве, две чашки турецкого кофе и лукум на подносе"></div>
+  <div class="hero-img"><svg class="steam" viewBox="0 0 120 90" aria-hidden="true"><path d="M30 88c-10-16 10-24 0-40s10-24 0-44"/><path d="M62 88c-10-16 10-24 0-40s10-24 0-44"/><path d="M94 88c-10-16 10-24 0-40s10-24 0-44"/></svg><img class="cof" src="../media/coffee.webp" width="820" height="533" alt="Медная джезве, две чашки турецкого кофе и лукум на подносе"></div>
   <div class="meta"><span class="chip"><svg class="ic"><use href="#i-say"/></svg>Озвучка у каждого примера</span><span class="chip"><svg class="ic"><use href="#i-tail"/></svg>Корень и хвосты цветом</span><span class="chip"><svg class="ic"><use href="#i-check"/></svg>10 упражнений с разбором</span></div>
  </div>
 </section>
 
+<div class="mq-wrap" aria-hidden="true"><div class="mq"><div class="mq-track"><span>kahve</span><img src="../media/deco/btn-yellow.webp" alt=""><span>köpük</span><img src="../media/deco/btn-red.webp" alt=""><span>fincan</span><img src="../media/deco/btn-blue.webp" alt=""><span>cezve</span><img src="../media/deco/btn-pink.webp" alt=""><span>lokum</span><img src="../media/deco/btn-yellow.webp" alt=""><span>şekerli</span><img src="../media/deco/btn-red.webp" alt=""><span>afiyet olsun</span><img src="../media/deco/btn-blue.webp" alt=""><span>kahve</span><img src="../media/deco/btn-yellow.webp" alt=""><span>köpük</span><img src="../media/deco/btn-red.webp" alt=""><span>fincan</span><img src="../media/deco/btn-blue.webp" alt=""><span>cezve</span><img src="../media/deco/btn-pink.webp" alt=""><span>lokum</span><img src="../media/deco/btn-yellow.webp" alt=""><span>şekerli</span><img src="../media/deco/btn-red.webp" alt=""><span>afiyet olsun</span><img src="../media/deco/btn-blue.webp" alt=""></div></div></div>
 <!-- STORY -->
 <section class="sec red-p" id="story">
  <img class="deco" src="../media/deco/fly-red.webp" alt="" data-float style="width:clamp(70px,12vw,140px);right:4%;top:30px">
  <div class="wrap">
   <h2>Как я заказал сироп</h2>
+  <div class="chat" id="chat">
+   <div class="bub l"><span class="av"><svg class="ic"><use href="#i-waiter"/></svg></span><span><span class="who">официант</span>Nasıl olsun?</span></div>
+   <div class="bub r"><span class="av" style="background:var(--ink)"><svg class="ic"><use href="#i-me"/></svg></span><span><span class="who">я</span>İyiyim!</span></div>
+   <div class="bub l"><span class="av"><svg class="ic"><use href="#i-waiter"/></svg></span><span><span class="who">официант</span>Nasıl... olsun?</span></div>
+   <div class="bub r"><span class="av" style="background:var(--ink)"><svg class="ic"><use href="#i-me"/></svg></span><span><span class="who">я</span>Evet, evet!</span></div>
+  </div>
   <div class="story">
    <div class="note rv"><p>Стамбул. Маленькая кофейня. Три столика, кот на подоконнике, дед с газетой.</p><p style="margin:0">Захожу. Говорю, <b>bir kahve</b>. Официант кивает. Говорит, <b>nasıl olsun?</b></p></div>
    <div class="note rv"><p>Nasıl я знаю. Nasıl это "как". Думаю, спрашивает, как дела. Вежливый.</p><p style="margin:0">Говорю, <b>iyiyim</b>. Хорошо. Официант смотрит на меня. Повторяет медленно. Говорю, <b>evet, evet</b>. Да, да.</p></div>
    <div class="note rv"><p>Официант пожимает плечами. Уходит. Возвращается с кофе.</p><p style="margin:0">Делаю глоток. Это не кофе. Это сироп. Сироп с гущей. Сладкий так, что зубы пишут заявление.</p></div>
    <div class="note rv"><p>Оказалось, <b>nasıl olsun</b> это не "как дела". Это "какой вам сделать". Сахар варят вместе с кофе. Потом его оттуда не достать.</p><p style="margin:0">Сказал evet. Получил сахар. Много сахара.</p></div>
   </div>
+  <div class="rain" id="rain"><svg viewBox="0 0 170 150" aria-hidden="true"><g class="cubes2"><rect x="58" y="-10" width="18" height="18" rx="3" fill="#fff" stroke="#2B211B" stroke-width="2"/><rect x="82" y="-30" width="18" height="18" rx="3" fill="#fff" stroke="#2B211B" stroke-width="2"/><rect x="70" y="-52" width="18" height="18" rx="3" fill="#fff" stroke="#2B211B" stroke-width="2"/><rect x="94" y="-74" width="18" height="18" rx="3" fill="#fff" stroke="#2B211B" stroke-width="2"/><rect x="62" y="-96" width="18" height="18" rx="3" fill="#fff" stroke="#2B211B" stroke-width="2"/></g><path d="M40 80h90v22a45 45 0 0 1-90 0z" fill="#FBF0DB"/><path d="M130 86h10a12 12 0 0 1 0 24h-12" fill="none" stroke="#FBF0DB" stroke-width="7"/><ellipse cx="85" cy="80" rx="45" ry="8" fill="#5A3420"/><rect x="30" y="140" width="110" height="7" rx="3.5" fill="#FFD36E"/></svg><div class="cnt"><span id="rain-n">0</span> <span id="rain-w">кубиков</span><small>столько сахара сварили в моей чашке</small></div></div>
   <p class="punch rv">С тех пор на любой вопрос в Турции отвечаю orta. Работает почти всегда. Однажды спросили, сколько мне лет.</p>
  </div>
 </section>
@@ -554,6 +653,20 @@ p{margin:0 0 14px}
  <div class="wrap">
   <h2>Как заказать: olsun и mı</h2>
   <p class="lead">Заказ это кофе плюс сладость. Глагол уходит в конец, вопрос пишется отдельным словом. Нажми кнопку и посмотри, как русская фраза перестраивается в турецкую.</p>
+  <div class="menu mt rv" id="menu">
+   <div class="brush">Menü</div>
+   <div class="sub">Меню на стене кофейни. Нажми на строку, и она прозвучит. Видишь хвосты? Это тот самый -sı.</div>
+   <div class="menu-grid">
+    <button class="mi" data-say="Türk kahvesi"><span><span class="nm">Türk kahve<span class="a">si</span></span><span class="ru">турецкий кофе</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Dibek kahvesi"><span><span class="nm">Dibek kahve<span class="a">si</span></span><span class="ru">кофе из каменной ступки</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Menengiç kahvesi"><span><span class="nm">Menengiç kahve<span class="a">si</span></span><span class="ru">из фисташки, без кофеина</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Filtre kahve"><span><span class="nm">Filtre kahve</span><span class="ru">фильтр-кофе, без хвоста</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Sütlü kahve"><span><span class="nm">Süt<span class="a">lü</span> kahve</span><span class="ru">кофе с молоком</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Kafeinsiz kahve"><span><span class="nm">Kafein<span class="a">siz</span> kahve</span><span class="ru">кофе без кофеина</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Çay"><span><span class="nm">Çay</span><span class="ru">чай</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+    <button class="mi" data-say="Lokum"><span><span class="nm">Lokum</span><span class="ru">рахат-лукум к кофе</span></span><svg class="ic"><use href="#i-say"/></svg></button>
+   </div>
+  </div>
   <div class="card mt ord" id="ord1">
    <div class="row-l" data-lab>Как говорим по-русски</div>
    <div class="chips" data-chips>
@@ -590,7 +703,7 @@ p{margin:0 0 14px}
   </div>
 
   <h3 class="mt2">Фразы целиком</h3>
-  <div class="card" id="phr"></div>
+  <div class="guest"><div class="card" id="phr"></div><figure class="photo rv" style="margin:0"><img loading="lazy" src="../media/room.webp" width="1280" height="720" alt="Гостиная, на столике поднос с джезве и чашками"><p>В гостях кофе варит хозяйка. После него говорят <b>Ellerinize sağlık</b>: здоровья вашим рукам. <button class="say" data-say="Ellerinize sağlık." aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></p></figure></div>
   <div class="minicheck" data-mini='{"t":"choice","q":"Официант: Kahveniz nasıl olsun? Что ответить?","o":["Orta olsun.","Evet.","İyiyim, teşekkürler."],"a":0,"why":"Спрашивают, какой кофе сделать. Отвечают сладостью и olsun. Evet и iyiyim это моя история с сиропом."}'></div>
  </div>
 </section>
@@ -601,14 +714,31 @@ p{margin:0 0 14px}
  <div class="wrap">
   <h2>Рецепт и буква-хамелеон</h2>
   <p class="lead">Главное правило рецепта: кофе не должен закипеть. Пенка поднимается, когда напиток греется медленно. Закипел, и пенка осела.</p>
+  <div class="card mt anat rv" id="anat">
+   <svg viewBox="0 0 400 300" role="img" aria-label="Схема: джезве на слабом огне, пенка, конфорка">
+    <rect x="60" y="246" width="250" height="22" rx="8" fill="#2B211B"/>
+    <g id="flame"><path d="M150 246c-6-14 6-18 4-30 10 8 14 18 10 30z" fill="#E0501C"/><path d="M185 246c-6-12 6-16 4-26 9 7 12 16 9 26z" fill="#FFD36E"/><path d="M218 246c-6-14 6-18 4-30 10 8 14 18 10 30z" fill="#E0501C"/></g>
+    <path d="M130 120h120l-16 120H146z" fill="#C9743A"/>
+    <path d="M124 120h132" stroke="#8A4A1F" stroke-width="8" stroke-linecap="round"/>
+    <path d="M252 134l90-34" stroke="#8A4A1F" stroke-width="12" stroke-linecap="round"/>
+    <path d="M150 190h82" stroke="#8A4A1F" stroke-width="3" opacity=".4"/>
+    <ellipse id="foam" cx="190" cy="120" rx="62" ry="12" fill="#E8C9A0"/>
+    <g class="cupsteam"><path d="M170 100c-8-12 8-18 0-30s8-18 0-28"/><path d="M206 100c-8-12 8-18 0-30s8-18 0-28"/></g>
+    <g data-say="cezve"><path class="ln" d="M140 170H52"/><rect class="lab-b" x="0" y="150" width="96" height="42" rx="21"/><text x="48" y="178" text-anchor="middle">cezve</text></g>
+    <g data-say="köpük"><path class="ln" d="M240 116l60-60"/><rect class="lab-b" x="282" y="24" width="112" height="42" rx="21"/><text x="338" y="52" text-anchor="middle">köpük</text></g>
+    <g data-say="kısık ateş"><path class="ln" d="M228 232l70 26"/><rect class="lab-b" x="262" y="250" width="138" height="42" rx="21"/><text x="331" y="278" text-anchor="middle">kısık ateş</text></g>
+    <g data-say="ocak"><path class="ln" d="M80 262l-20 6"/><rect class="lab-b" x="0" y="262" width="92" height="38" rx="19"/><text x="46" y="288" text-anchor="middle" style="font-size:18px">ocak</text></g>
+   </svg>
+   <div><h3>Как выглядит правильная варка</h3><p>Огонь маленький, пенка медленно поднимается к узкому горлышку. Нажми на подпись, чтобы услышать слово.</p><p class="muted" style="margin:0">Крути вниз: пенка растёт вместе с прокруткой.</p></div>
+  </div>
   <div class="tl" id="tl">
    <div class="rail"><i></i></div>
-   <div class="step rv"><div class="num">1</div><div class="card"><h3>Холодная вода</h3><p style="margin:0">Мерь той чашкой, из которой будешь пить. Одна чашка на порцию.</p><div class="kw"><span class="chip">soğuk su<button class="say" data-say="soğuk su" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">fincan<button class="say" data-say="fincan" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
-   <div class="step rv"><div class="num">2</div><div class="card"><h3>Кофе и сахар</h3><p style="margin:0">Чайная ложка кофе с горкой на чашку. Сахар сразу, по вкусу. Помол как пудра.</p><div class="kw"><span class="chip">çay kaşığı<button class="say" data-say="çay kaşığı" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">çok ince öğütülmüş<button class="say" data-say="çok ince öğütülmüş" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
-   <div class="step rv"><div class="num">3</div><div class="card"><h3>Размешать один раз</h3><p style="margin:0">Чтобы не было комков. И поставить на самый слабый огонь.</p><div class="kw"><span class="chip">kısık ateş<button class="say" data-say="kısık ateş" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">ocak<button class="say" data-say="ocak" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div><div class="heat"><i></i>огонь минимальный</div></div></div>
-   <div class="step rv"><div class="num">4</div><div class="card"><h3>Больше не мешать</h3><p style="margin:0">Стой рядом. Пенка поползла по краю: снимай с огня.</p><div class="kw"><span class="chip">köpük<button class="say" data-say="köpük" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
-   <div class="step rv"><div class="num">5</div><div class="card"><h3>Сначала пенка</h3><p style="margin:0">По ложке пенки в каждую чашку. Потом остальное тонкой струйкой.</p></div></div>
-   <div class="step rv"><div class="num">6</div><div class="card"><h3>Вода и минута тишины</h3><p style="margin:0">Подают со стаканом воды. Ждут минуту-две, пока гуща ляжет на дно.</p><div class="kw"><span class="chip">telve<button class="say" data-say="telve" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">lokum<button class="say" data-say="lokum" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
+   <div class="step rv"><div class="num">1</div><div class="card"><div class="sico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 6c6 9 10 14 10 19a10 10 0 0 1-20 0c0-5 4-10 10-19z" fill="#5DA9E0"/><path d="M15 26a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><h3>Холодная вода</h3><p style="margin:0">Мерь той чашкой, из которой будешь пить. Одна чашка на порцию.</p><div class="kw"><span class="chip">soğuk su<button class="say" data-say="soğuk su" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">fincan<button class="say" data-say="fincan" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
+   <div class="step rv"><div class="num">2</div><div class="card"><div class="sico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 26c8 0 12-4 18-4h8" stroke="#8A4A1F" stroke-width="3.5" stroke-linecap="round" fill="none"/><ellipse cx="10" cy="25" rx="6" ry="3.5" fill="#8A4A1F"/><rect x="21" y="6" width="11" height="11" rx="2" fill="#fff" stroke="#2B211B" stroke-width="2"/></svg></div><h3>Кофе и сахар</h3><p style="margin:0">Чайная ложка кофе с горкой на чашку. Сахар сразу, по вкусу. Помол как пудра.</p><div class="kw"><span class="chip">çay kaşığı<button class="say" data-say="çay kaşığı" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">çok ince öğütülmüş<button class="say" data-say="çok ince öğütülmüş" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
+   <div class="step rv"><div class="num">3</div><div class="card"><div class="sico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 8a12 12 0 1 1-11 7" stroke="#2B211B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 11l3 5 5-3" stroke="#2B211B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 30c-3-6 3-7 2-12 4 3 5 7 4 12z" fill="#E0501C"/></svg></div><h3>Размешать один раз</h3><p style="margin:0">Чтобы не было комков. И поставить на самый слабый огонь.</p><div class="kw"><span class="chip">kısık ateş<button class="say" data-say="kısık ateş" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">ocak<button class="say" data-say="ocak" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div><div class="heat"><i></i>огонь минимальный</div></div></div>
+   <div class="step rv"><div class="num">4</div><div class="card"><div class="sico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 18h22l-3 16H12z" fill="#C9743A"/><ellipse cx="20" cy="18" rx="11" ry="4" fill="#E8C9A0"/><circle cx="16" cy="10" r="3" fill="#E8C9A0"/><circle cx="24" cy="7" r="2.2" fill="#E8C9A0"/><circle cx="21" cy="12" r="1.6" fill="#E8C9A0"/></svg></div><h3>Больше не мешать</h3><p style="margin:0">Стой рядом. Пенка поползла по краю: снимай с огня.</p><div class="kw"><span class="chip">köpük<button class="say" data-say="köpük" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
+   <div class="step rv"><div class="num">5</div><div class="card"><div class="sico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 8h16l-3 12H9z" fill="#C9743A" transform="rotate(30 14 14)"/><path d="M22 20c0 6-1 8-1 10" stroke="#5A3420" stroke-width="3" stroke-linecap="round"/><path d="M12 30h18v2a9 9 0 0 1-18 0z" fill="#FBF0DB" stroke="#2B211B" stroke-width="2"/></svg></div><h3>Сначала пенка</h3><p style="margin:0">По ложке пенки в каждую чашку. Потом остальное тонкой струйкой.</p></div></div>
+   <div class="step rv"><div class="num">6</div><div class="card"><div class="sico" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M10 8h14l-2 26h-10z" fill="#EAF4FC" stroke="#2B211B" stroke-width="2"/><path d="M11.2 18h11.6l-1.4 14h-8.8z" fill="#9FCBEE"/><path d="M26 30h10v1.5a5 5 0 0 1-10 0z" fill="#FBF0DB" stroke="#2B211B" stroke-width="1.8"/></svg></div><h3>Вода и минута тишины</h3><p style="margin:0">Подают со стаканом воды. Ждут минуту-две, пока гуща ляжет на дно.</p><div class="kw"><span class="chip">telve<button class="say" data-say="telve" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span><span class="chip">lokum<button class="say" data-say="lokum" aria-label="Послушать"><svg class="ic"><use href="#i-say"/></svg></button></span></div></div></div>
   </div>
   <p class="muted">Пенки нет? Виноват огонь или помол. Горчит? Передержал после того, как пенка поднялась.</p>
 
@@ -646,7 +776,7 @@ p{margin:0 0 14px}
   <p class="lead">Выпили кофе, чашку переворачивают на блюдце и ждут, пока остынет. Гуща стекает и рисует узоры. Гадалка, falcı, их читает. Это игра и повод поболтать, а не наука.</p>
   <div class="grid g2 mt">
    <div class="cupw">
-    <button class="cup" id="cup" aria-label="Перевернуть чашку"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 40h70v18a35 35 0 0 1-70 0z" fill="#E0501C"/><path d="M90 46h8a10 10 0 0 1 0 20h-9" fill="none" stroke="#E0501C" stroke-width="7"/><ellipse cx="55" cy="40" rx="35" ry="7" fill="#5A3420"/><rect x="14" y="100" width="82" height="8" rx="4" fill="#FFD36E"/></svg></button>
+    <button class="cup" id="cup" aria-label="Перевернуть чашку"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 40h70v18a35 35 0 0 1-70 0z" fill="#E0501C"/><path d="M90 46h8a10 10 0 0 1 0 20h-9" fill="none" stroke="#E0501C" stroke-width="7"/><ellipse cx="55" cy="40" rx="35" ry="7" fill="#5A3420"/><rect x="14" y="100" width="82" height="8" rx="4" fill="#FFD36E"/><g class="cupsteam"><path d="M42 30c-5-8 5-12 0-20"/><path d="M64 30c-5-8 5-12 0-20"/></g></svg></button>
     <button class="btn cream" id="cupbtn"><svg class="ic"><use href="#i-flip"/></svg>Перевернуть чашку</button>
     <div class="fortune" id="fortune" aria-live="polite"><p class="muted" style="color:rgba(251,240,219,.8)">Нажми и узнай, что говорит гуща.</p></div>
    </div>
@@ -680,7 +810,7 @@ p{margin:0 0 14px}
   <p class="center muted mt">kahve<b>nin</b> ... hatır<b>ı</b>: тот же хвост -ı, только у первого слова тоже хвост, -nin. Полная склейка.</p>
   <div class="grid g2 mt2">
    <div class="card yel rv">
-    <h3>Солёный кофе на сватовстве</h3>
+    <div class="ring-img"><img loading="lazy" src="../media/rings.webp" width="820" height="399" alt="Обручальные кольца с красной лентой"></div><h3>Солёный кофе на сватовстве</h3>
     <p>Kız isteme, сватовство. Буквально "просить девушку". Невеста варит гостям кофе. Жениху, damat, кладёт соль вместо сахара.</p>
     <p>Жених пьёт. Улыбается. Говорит, очень вкусно. Все смотрят. Он улыбается дальше.</p>
     <p style="margin:0">Это <b><span class="r">tuz</span><span class="a">lu</span> kahve</b>, солёный кофе. Тот же хвост -lı: tuz, гласная u, значит lu. Проверка на терпение. Откуда обычай, точно не знает никто.</p>
@@ -693,6 +823,7 @@ p{margin:0 0 14px}
  </div>
 </section>
 
+<div class="mq-wrap" aria-hidden="true"><div class="mq alt"><div class="mq-track"><span>Türk kahvesi</span><img src="../media/deco/fly-pink.webp" alt=""><span>sade</span><img src="../media/deco/fly-red.webp" alt=""><span>orta şekerli</span><img src="../media/deco/fly-pink.webp" alt=""><span>kahve falı</span><img src="../media/deco/fly-red.webp" alt=""><span>falcı</span><img src="../media/deco/fly-pink.webp" alt=""><span>çay kaşığı</span><img src="../media/deco/fly-red.webp" alt=""><span>Türk kahvesi</span><img src="../media/deco/fly-pink.webp" alt=""><span>sade</span><img src="../media/deco/fly-red.webp" alt=""><span>orta şekerli</span><img src="../media/deco/fly-pink.webp" alt=""><span>kahve falı</span><img src="../media/deco/fly-red.webp" alt=""><span>falcı</span><img src="../media/deco/fly-pink.webp" alt=""><span>çay kaşığı</span><img src="../media/deco/fly-red.webp" alt=""></div></div></div>
 <!-- MISTAKES -->
 <section class="sec red-p" id="mistakes">
  <img class="deco" src="../media/deco/btn-pink.webp" alt="" data-float style="width:clamp(50px,8vw,90px);right:4%;top:40px">
@@ -709,10 +840,10 @@ p{margin:0 0 14px}
  <div class="wrap">
   <h2>Исключения</h2>
   <div class="grid g2 mt">
-   <div class="card rv"><h3>süt → sütü, а не südü</h3><p style="margin:0">Короткие слова из одного слога обычно букву не меняют. Kaşık меняет, süt нет. Sütü: его молоко.</p></div>
-   <div class="card rv"><h3>filtre kahve без хвоста</h3><p style="margin:0">Filtre здесь работает как прилагательное, как şekerli в şekerli kahve. Хвост -si не нужен. Растворимый кофе вообще зовут по бренду: nescafe.</p></div>
-   <div class="card rv"><h3>kahvaltı: два слова слиплись</h3><p style="margin:0">Kahve + altı, "под кофе". То, что едят перед кофе. Слова срослись, e выпала. Так выглядит турецкий завтрак.</p></div>
-   <div class="card rv"><h3>sade, а не şekersiz</h3><p style="margin:0">Şekersiz поймут. Но про кофе говорят sade: простой, без добавок. Это слово есть в каждом меню.</p></div>
+   <div class="card rv"><div class="eico"><svg class="ic"><use href="#i-one"/></svg></div><h3>süt → sütü, а не südü</h3><p style="margin:0">Короткие слова из одного слога обычно букву не меняют. Kaşık меняет, süt нет. Sütü: его молоко.</p></div>
+   <div class="card rv"><div class="eico"><svg class="ic"><use href="#i-filter"/></svg></div><h3>filtre kahve без хвоста</h3><p style="margin:0">Filtre здесь работает как прилагательное, как şekerli в şekerli kahve. Хвост -si не нужен. Растворимый кофе вообще зовут по бренду: nescafe.</p></div>
+   <div class="card rv"><div class="eico"><svg class="ic"><use href="#i-plate"/></svg></div><h3>kahvaltı: два слова слиплись</h3><p style="margin:0">Kahve + altı, "под кофе". То, что едят перед кофе. Слова срослись, e выпала. Так выглядит турецкий завтрак.</p></div>
+   <div class="card rv"><div class="eico"><svg class="ic"><use href="#i-nosugar"/></svg></div><h3>sade, а не şekersiz</h3><p style="margin:0">Şekersiz поймут. Но про кофе говорят sade: простой, без добавок. Это слово есть в каждом меню.</p></div>
   </div>
  </div>
 </section>
@@ -722,11 +853,11 @@ p{margin:0 0 14px}
  <div class="wrap">
   <h2>Итог. Пять правил в одной чашке</h2>
   <div class="cheat mt">
-   <div class="cr rv"><div class="k">Два слова в одно</div><div class="f"><span class="r">Türk kahve</span><span class="bf">s</span><span class="a">i</span></div><div class="muted">хвост у второго слова</div></div>
-   <div class="cr rv"><div class="k">С чем и без чего</div><div class="f"><span class="r">şeker</span><span class="a">li</span> / <span class="r">şeker</span><span class="a">siz</span></div><div class="muted">гласная по последней гласной</div></div>
-   <div class="cr rv"><div class="k">K между гласными</div><div class="f"><span class="r">kaşı</span><span class="a">ğı</span></div><div class="muted">k → ğ</div></div>
-   <div class="cr rv"><div class="k">Кто этим занят</div><div class="f"><span class="r">fal</span><span class="a">cı</span> / <span class="r">süt</span><span class="a">çü</span></div><div class="muted">после глухой c → ç</div></div>
-   <div class="cr rv"><div class="k">Глагол в конце, вопрос отдельно</div><div class="f">Bir de su <span class="r">alabilir</span> <span class="a2">miyim</span>?</div><div class="muted">mı / mi / mu / mü</div></div>
+   <div class="cr rv"><div class="k"><span class="ki"><svg class="ic"><use href="#i-tail"/></svg></span>Два слова в одно</div><div class="f"><span class="r">Türk kahve</span><span class="bf">s</span><span class="a">i</span></div><div class="muted">хвост у второго слова</div></div>
+   <div class="cr rv"><div class="k"><span class="ki"><svg class="ic"><use href="#i-sugar"/></svg></span>С чем и без чего</div><div class="f"><span class="r">şeker</span><span class="a">li</span> / <span class="r">şeker</span><span class="a">siz</span></div><div class="muted">гласная по последней гласной</div></div>
+   <div class="cr rv"><div class="k"><span class="ki"><svg class="ic"><use href="#i-swap"/></svg></span>K между гласными</div><div class="f"><span class="r">kaşı</span><span class="a">ğı</span></div><div class="muted">k → ğ</div></div>
+   <div class="cr rv"><div class="k"><span class="ki"><svg class="ic"><use href="#i-person"/></svg></span>Кто этим занят</div><div class="f"><span class="r">fal</span><span class="a">cı</span> / <span class="r">süt</span><span class="a">çü</span></div><div class="muted">после глухой c → ç</div></div>
+   <div class="cr rv"><div class="k"><span class="ki"><svg class="ic"><use href="#i-q"/></svg></span>Глагол в конце, вопрос отдельно</div><div class="f">Bir de su <span class="r">alabilir</span> <span class="a2">miyim</span>?</div><div class="muted">mı / mi / mu / mü</div></div>
   </div>
   <p class="punch" style="color:var(--red)">Голова варит правило. Рот заказывает кофе.</p>
  </div>
@@ -739,7 +870,7 @@ p{margin:0 0 14px}
   <h2>Десять упражнений</h2>
   <p class="lead">Ответ сразу. После каждого разбор, почему так. Сахар не положат, обещаю.</p>
   <div class="qz mt" id="qz"></div>
-  <div class="score" id="score">Верно: <b id="sc-n">0</b> из 10</div>
+  <div class="score" id="score"><span>Верно: <b id="sc-n">0</b> из 10</span><span class="qdots" id="qdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
  </div>
 </section>
 
@@ -792,8 +923,9 @@ function onScroll(){var h=d.documentElement,max=h.scrollHeight-h.clientHeight;pr
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ---------- vocab flip cards + table ---------- */
+var ILL={cezve:'<svg viewBox="0 0 80 80"><path d="M20 30h32l-6 40H26z" fill="#C9743A"/><path d="M18 30h36" stroke="#8A4A1F" stroke-width="5" stroke-linecap="round"/><path d="M53 38l22-9" stroke="#8A4A1F" stroke-width="6" stroke-linecap="round"/><path d="M27 52h18" stroke="#8A4A1F" stroke-width="2.5" opacity=".45"/><path class="sp" d="M30 22c-4-5 4-8 0-14M42 22c-4-5 4-8 0-14" stroke="#C2AC94" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',fincan:'<svg viewBox="0 0 80 80"><path d="M16 32h40v10a20 20 0 0 1-40 0z" fill="#FBF0DB" stroke="#2B211B" stroke-width="2.5"/><path d="M56 36h5a7 7 0 0 1 0 14h-7" fill="none" stroke="#2B211B" stroke-width="2.5"/><ellipse cx="36" cy="32" rx="20" ry="5" fill="#5A3420"/><path d="M30 44l6 5 6-5" stroke="#E0501C" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 70h56" stroke="#E0501C" stroke-width="5" stroke-linecap="round"/></svg>',köpük:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="#FBF0DB" stroke="#2B211B" stroke-width="2.5"/><circle cx="40" cy="40" r="22" fill="#B98250"/><circle cx="33" cy="34" r="4" fill="#E8C9A0"/><circle cx="46" cy="38" r="3" fill="#E8C9A0"/><circle cx="38" cy="47" r="5" fill="#E8C9A0"/><circle cx="49" cy="48" r="2.5" fill="#E8C9A0"/><circle cx="30" cy="44" r="2" fill="#E8C9A0"/></svg>',telve:'<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="#FBF0DB" stroke="#2B211B" stroke-width="2.5"/><path d="M26 40c4-10 18-12 24-4s-2 18-12 16-10-14-2-16" stroke="#5A3420" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="52" cy="28" r="2.5" fill="#5A3420"/><circle cx="24" cy="52" r="2" fill="#5A3420"/></svg>',lokum:'<svg viewBox="0 0 80 80"><path d="M14 44l14-7 14 7-14 7z" fill="#F7C5CE"/><path d="M14 44v12l14 7V51z" fill="#F3A9B5"/><path d="M42 44v12l-14 7V51z" fill="#E98C9C"/><path d="M38 30l14-7 14 7-14 7z" fill="#FFE7A8"/><path d="M38 30v12l14 7V37z" fill="#FFD36E"/><path d="M66 30v12l-14 7V37z" fill="#F0B94A"/><g fill="#fff"><circle cx="24" cy="44" r="1.5"/><circle cx="30" cy="42" r="1.2"/><circle cx="50" cy="29" r="1.5"/><circle cx="56" cy="31" r="1.2"/></g></svg>',su:'<svg viewBox="0 0 80 80"><path d="M22 14h36l-5 54H27z" fill="#EAF4FC" stroke="#2B211B" stroke-width="2.5"/><path d="M24.5 34h31l-3.3 32H27.8z" fill="#9FCBEE"/><circle cx="36" cy="50" r="2.5" fill="#fff"/><circle cx="45" cy="42" r="2" fill="#fff"/><circle cx="41" cy="58" r="1.6" fill="#fff"/></svg>'};
 var V=[['cezve','джезве','Маленькая турка с длинной ручкой. Узкое горлышко держит пенку.'],['fincan','финджан','Маленькая чашка для турецкого кофе.'],['köpük','кёпюк','Пенка. Признак хорошо сваренного кофе.'],['telve','телве','Гуща на дне. Её не пьют, по ней гадают.'],['lokum','локум','Рахат-лукум. Приносят к кофе на блюдце.'],['su','су','Вода. Стакан ставят рядом с чашкой.']];
-$('#vocab').innerHTML=V.map(function(v){return '<div class="flip rv" role="button" tabindex="0" aria-label="'+v[0]+': перевернуть"><div class="in"><div class="f"><div><div class="word">'+v[0]+'</div><div class="muted" style="margin-top:4px">'+v[1]+'</div></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="hint"><svg class="ic" style="width:16px;height:16px"><use href="#i-flip"/></svg>перевернуть</span>'+sayBtn(v[0])+'</div></div><div class="b"><div class="bt"><strong>'+v[0]+'</strong>'+v[2]+'</div></div></div></div>'}).join('');
+$('#vocab').innerHTML=V.map(function(v){return '<div class="flip rv" role="button" tabindex="0" aria-label="'+v[0]+': перевернуть"><div class="in"><div class="f"><div class="ill" aria-hidden="true">'+ILL[v[0]]+'</div><div><div class="word">'+v[0]+'</div><div class="muted" style="margin-top:4px">'+v[1]+'</div></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="hint"><svg class="ic" style="width:16px;height:16px"><use href="#i-flip"/></svg>перевернуть</span>'+sayBtn(v[0])+'</div></div><div class="b"><div class="bt"><strong>'+v[0]+'</strong>'+v[2]+'</div></div></div></div>'}).join('');
 var VT=[['kahve','кахве','кофе'],['Türk kahvesi','тюрк кахвеси','турецкий кофе'],['filtre kahve','фильтре кахве','фильтр-кофе'],['kahvaltı','кахвалты','завтрак, буквально "под кофе"'],['şeker','шекер','сахар'],['dibek kahvesi','дибек кахвеси','кофе из каменной ступки'],['kahvehane','кахвехане','кофейня старого типа']];
 $('#vt tbody').innerHTML=VT.map(function(v){return '<tr><td>'+v[0]+'</td><td data-l="Читается">'+v[1]+'</td><td data-l="Значение">'+v[2]+'</td><td>'+sayBtn(v[0])+'</td></tr>'}).join('');
 function bindFlips(root){$$('.flip',root).forEach(function(f){function t(e){if(e.target.closest('[data-say]'))return;f.classList.toggle('on')}f.addEventListener('click',t);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t(e)}})})}
@@ -832,8 +964,8 @@ function ciUpd(anim){var c=C[ci];$('#ci-out').innerHTML='<span class="r">'+c[0]+
 segC.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',segC).forEach(function(x){x.classList.toggle('on',x===b)});ci=+b.dataset.i;ciUpd(true)});ciUpd(false);
 
 /* ---------- fal cup ---------- */
-var F=[['Yol görünüyor.','Видна дорога. Похоже, скоро поездка.'],['Bir müjde var.','Есть хорошая новость. Скоро узнаешь.'],['Bir kısmet var.','Есть судьба. Кто-то уже рядом.'],['Kalbin ferahlayacak.','На сердце станет легко.']],fi=-1;
-function turn(){var cup=$('#cup');cup.classList.add('turn');fi=(fi+1+Math.floor(Math.random()*3))%F.length;setTimeout(function(){var f=F[fi];$('#fortune').innerHTML='<div class="tr">'+f[0]+'</div><p style="margin:6px 0 10px">'+f[1]+'</p>'+sayBtn(f[0]);cup.classList.remove('turn')},rm?0:900)}
+var F=[['Yol görünüyor.','Видна дорога. Похоже, скоро поездка.','M10 72C30 58 18 46 38 40S60 24 70 8'],['Bir müjde var.','Есть хорошая новость. Скоро узнаешь.','M8 44Q24 26 40 44Q56 26 72 44M40 44v14'],['Bir kısmet var.','Есть судьба. Кто-то уже рядом.','M40 68C12 48 10 24 28 22c8-1 12 6 12 10 0-4 4-11 12-10 18 2 16 26-12 46z'],['Kalbin ferahlayacak.','На сердце станет легко.','M28 40a12 12 0 1 0 24 0a12 12 0 1 0-24 0M40 8v10M40 62v10M8 40h10M62 40h10M17 17l7 7M56 56l7 7M63 17l-7 7M24 56l-7 7']],fi=-1;
+function turn(){var cup=$('#cup');cup.classList.add('turn');fi=(fi+1+Math.floor(Math.random()*3))%F.length;setTimeout(function(){var f=F[fi];$('#fortune').innerHTML='<svg class="sym" viewBox="0 0 80 80" aria-hidden="true"><path d="'+f[2]+'"/></svg><div class="tr">'+f[0]+'</div><p style="margin:6px 0 10px">'+f[1]+'</p>'+sayBtn(f[0]);cup.classList.remove('turn');var sp=$('#fortune .sym path');if(sp&&window.gsap&&!rm){var L=sp.getTotalLength();gsap.fromTo(sp,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.2,ease:'power2.inOut'})}},rm?0:900)}
 $('#cup').addEventListener('click',turn);$('#cupbtn').addEventListener('click',turn);
 
 /* ---------- quiz engine ---------- */
@@ -852,7 +984,8 @@ var QZ=[
 var KB=['ı','ş','ğ','ç','ö','ü'],score=0,done={};
 function norm(s){return s.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').replace(/[.!?]/g,'').trim()}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function mark(card,id,ok,counts){var w=$('.why',card);w.innerHTML=(ok?'<b>Верно.</b> ':'<b>Не совсем.</b> ')+card.__q.why;w.classList.add('on');if(counts&&!(id in done)){done[id]=ok;if(ok)score++;var n=$('#sc-n');if(n)n.textContent=score;if(Object.keys(done).length===QZ.length&&score>=8&&window.gsap&&!rm)gsap.fromTo('#score',{scale:1},{scale:1.12,yoyo:true,repeat:3,duration:.18})}}
+function mark(card,id,ok,counts){var w=$('.why',card);w.innerHTML=(ok?'<b>Верно.</b> ':'<b>Не совсем.</b> ')+card.__q.why;w.classList.add('on');if(counts&&!(id in done)){done[id]=ok;if(ok)score++;var n=$('#sc-n');if(n)n.textContent=score;var dt=$$('#qdots i')[id];if(dt)dt.classList.add(ok?'ok':'no');if(Object.keys(done).length===QZ.length){party(score>=8?14:6);if(window.gsap&&!rm)gsap.fromTo('#score',{scale:1},{scale:1.12,yoyo:true,repeat:3,duration:.18})}}}
+function party(k){if(!window.gsap||rm)return;var P=['balloon-yellow','balloon-green','balloon-pink','balloon-blue','btn-red','btn-yellow','fly-pink','fly-red'];for(var i=0;i<k;i++){(function(i){var im=d.createElement('img');im.className='party';im.alt='';im.src='../media/deco/'+P[i%P.length]+'.webp';im.style.left=(5+Math.random()*85)+'%';im.style.width=(50+Math.random()*50)+'px';d.body.appendChild(im);gsap.to(im,{y:-(innerHeight+300),x:(Math.random()-.5)*160,rotate:(Math.random()-.5)*60,duration:3+Math.random()*2,delay:i*.12,ease:'power1.in',onComplete:function(){im.remove()}})})(i)}}
 function renderQ(q,i,counts){var c=d.createElement('div');c.className='q';c.__q=q;var id=counts?i:'m'+i;
  c.innerHTML='<div class="qh">'+(counts?'<span class="qn">'+(i+1)+'</span>':'<span class="qn"><svg class="ic" style="width:18px;height:18px"><use href="#i-q"/></svg></span>')+'<div class="qt">'+(counts?'':'Проверь себя. ')+q.q+'</div></div><div class="body"></div><div class="why"></div>';
  var b=$('.body',c);
@@ -929,6 +1062,32 @@ function startAnim(){
  gsap.from('#prov .pw',{y:40,opacity:0,rotate:function(i){return i%2?6:-6},stagger:.1,duration:.6,ease:'back.out(1.6)',scrollTrigger:{trigger:'#prov',start:'top 85%',once:true}});
  gsap.from('.bignum',{textContent:1550,snap:{textContent:1},duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'.bignum',start:'top 85%',once:true}});
  gsap.from('.hcell',{y:30,rotate:-4,stagger:.1,duration:.5,ease:'back.out(1.7)',scrollTrigger:{trigger:'#hmap',start:'top 85%',once:true}});
+
+ /* h2 brush reveal */
+ $$('main h2').forEach(function(h){gsap.fromTo(h,{clipPath:'inset(-30% 100% -30% 0)'},{clipPath:'inset(-30% -5% -30% 0)',duration:1,ease:'power2.inOut',scrollTrigger:{trigger:h,start:'top 90%',once:true},onComplete:function(){h.style.clipPath=''}})});
+ /* deco parallax */
+ $$('.deco').forEach(function(el,i){gsap.to(el,{yPercent:i%2?-60:-30,ease:'none',scrollTrigger:{trigger:el.closest('.sec'),start:'top bottom',end:'bottom top',scrub:true}})});
+ /* marquee */
+ $$('.mq-track').forEach(function(t,i){var alt=t.parentNode.classList.contains('alt');gsap.fromTo(t,{xPercent:alt?-50:0},{xPercent:alt?0:-50,duration:30,ease:'none',repeat:-1})});
+ /* chat bubbles */
+ gsap.from('#chat .bub',{y:24,scale:.7,opacity:0,duration:.5,stagger:.55,ease:'back.out(1.8)',scrollTrigger:{trigger:'#chat',start:'top 80%',once:true}});
+ /* sugar rain */
+ (function(){function plu(k){var a=k%10,b=k%100;return a===1&&b!==11?'кубик':(a>=2&&a<=4&&(b<12||b>14))?'кубика':'кубиков'}var cs=$$('#rain .cubes2 rect');gsap.set(cs,{opacity:0}),n=$('#rain-n'),cnt={v:0},tl=gsap.timeline({paused:true,repeat:-1,repeatDelay:1.4,onRepeat:function(){cnt.v=0;n.textContent='0';$('#rain-w').textContent='кубиков'}});cs.forEach(function(c,i){tl.set(c,{y:0,opacity:1},i*.35).to(c,{y:150+i*22,opacity:0,duration:.7,ease:'power2.in',onComplete:function(){cnt.v++;var k=cnt.v+(cnt.v>=5?2:0);n.textContent=k;$('#rain-w').textContent=plu(k)}},i*.35)});ScrollTrigger.create({trigger:'#rain',start:'top 85%',end:'bottom top',onToggle:function(s){s.isActive?tl.play():tl.pause()}})})();
+ /* why icons */
+ gsap.from('.why-c .ico',{rotate:-180,scale:0,duration:.7,stagger:.12,ease:'back.out(1.7)',scrollTrigger:{trigger:'#why',start:'top 75%',once:true}});
+ /* step icons, exception icons, cheat icons, stat icons */
+ ScrollTrigger.batch('.sico,.eico,.cr .ki,.stat .sic',{start:'top 90%',once:true,onEnter:function(b){gsap.from(b,{scale:0,rotate:-25,duration:.6,stagger:.1,ease:'back.out(2)'})}});
+ /* anatomy: labels draw, foam rises with scroll */
+ gsap.set('#foam',{transformOrigin:'50% 100%'});
+ gsap.fromTo('#foam',{scaleY:.3,y:24},{scaleY:1.6,y:-6,ease:'none',scrollTrigger:{trigger:'#anat',start:'top 80%',end:'bottom 30%',scrub:.6}});
+ gsap.from('#anat g[data-say]',{opacity:0,scale:.6,transformOrigin:'50% 50%',stagger:.2,duration:.5,ease:'back.out(2)',scrollTrigger:{trigger:'#anat',start:'top 75%',once:true}});
+ gsap.to('#flame path',{scaleY:1.18,transformOrigin:'50% 100%',duration:.45,yoyo:true,repeat:-1,ease:'sine.inOut',stagger:.15});
+ /* menu rows */
+ gsap.from('#menu .mi',{x:-24,opacity:0,stagger:.06,duration:.4,ease:'power2.out',scrollTrigger:{trigger:'#menu',start:'top 80%',once:true}});
+ /* vocab steam wiggle */
+ gsap.to('.flip .ill .sp',{y:-4,opacity:.5,duration:1.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ /* ad girl */
+ if($('.ad-head img'))gsap.from('.ad-head img',{y:60,opacity:0,rotate:6,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.ad-head',start:'top 80%',once:true}});
  /* AD counters & bars */
  $$('[data-count]').forEach(function(n){var v=+n.dataset.count,o={x:0};ScrollTrigger.create({trigger:n,start:'top 88%',once:true,onEnter:function(){gsap.to(o,{x:v,duration:1.6,ease:'power2.out',onUpdate:function(){n.textContent=Math.round(o.x)}})}});n.textContent='0'});
  if($('#bars'))gsap.from('#bars .bar i',{scaleY:0,duration:.9,stagger:.12,ease:'back.out(1.4)',scrollTrigger:{trigger:'#bars',start:'top 85%',once:true}});
